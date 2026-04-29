@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RISE | Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="profile">
+    <div class="app-shell">
+      <header class="hero hero-profile">
+        <p class="eyebrow">Profile</p>
+        <h1>Edit your profile.</h1>
+      </header>
+
+      <main class="content">
+        <section class="panel profile-panel">
+          <div class="profile-summary">
+            <label class="profile-photo-picker" for="profile-photo">
+              <img
+                class="profile-photo"
+                id="profile-photo-preview"
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80"
+                alt="Profile portrait"
+              />
+              <span class="photo-edit-chip">Change Photo</span>
+            </label>
+            <input id="profile-photo" type="file" accept="image/*" />
+            <div>
+              <p class="eyebrow profile-tag">RISE Member</p>
+              <h2 id="profile-name-heading">Jane Doe</h2>
+              <p id="profile-role-heading">Host, producer, mentor, storyteller</p>
+            </div>
+          </div>
+
+          <form class="profile-form" id="profile-form">
+            <div class="profile-stats">
+              <div class="stat-card">
+                <strong>18</strong>
+                <span>Posts shared</span>
+              </div>
+              <div class="stat-card">
+                <strong id="mentor-count">3</strong>
+                <span>Mentor matches</span>
+              </div>
+              <div class="stat-card">
+                <strong>89%</strong>
+                <span>Complete</span>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Name</span>
+              <input id="profile-name" type="text" placeholder="Jane Doe" value="Jane Doe" required />
+            </label>
+
+            <label class="field">
+              <span>Occupation</span>
+              <input id="profile-occupation" type="text" placeholder="Employee" value="Employee" required />
+            </label>
+
+            <label class="field">
+              <span>Title</span>
+              <input id="profile-title" type="text" placeholder="Talk Show Host" value="Talk Show Host" required />
+            </label>
+
+            <label class="field">
+              <span>Company</span>
+              <input id="profile-company" type="text" placeholder="Harpo Productions" value="Harpo Productions" required />
+            </label>
+
+            <label class="field">
+              <span>Industry</span>
+              <input id="profile-industry" type="text" placeholder="Media" value="Media" required />
+            </label>
+
+            <label class="field">
+              <span>Bio</span>
+              <textarea
+                id="profile-bio"
+                rows="5"
+                placeholder="Tell people about yourself."
+                required
+              >I care about mentorship, growth, and access to opportunity.</textarea>
+            </label>
+
+            <label class="toggle-row">
+              <span>Available as a mentor</span>
+              <input id="profile-mentor-toggle" type="checkbox" checked />
+            </label>
+
+            <div class="profile-actions">
+              <button class="primary-button" id="save-profile-button" type="submit">Save Profile</button>
+              <button class="secondary-button" id="signout-button" type="button">Sign Out</button>
+              <p class="status-text" id="profile-status">Saved on this device.</p>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="explore.html">Explore</a>
+        <a href="resources.html">Resources</a>
+        <a href="create-post.html">Create Post</a>
+        <a href="mentors.html">Mentors</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>

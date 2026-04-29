@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RISE | Mentors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="mentors">
+    <div class="app-shell">
+      <header class="hero hero-mentors">
+        <p class="eyebrow">Mentor Match</p>
+        <h1>Find the right mentor.</h1>
+      </header>
+
+      <main class="content">
+        <section class="panel">
+          <div class="section-heading">
+            <h2>Find a Mentor</h2>
+            <span class="pill">All backgrounds</span>
+          </div>
+
+          <div class="mentor-banner">
+            <div>
+              <p class="eyebrow mentor-banner-label">Your Circle</p>
+              <h3><span id="selected-mentor-count">0</span> mentors saved</h3>
+            </div>
+          </div>
+
+          <div class="mentor-filters">
+            <label class="field filter-field">
+              <span>Industry</span>
+              <select id="industry-filter">
+                <option value="all">All industries</option>
+                <option value="social-impact">Social Impact</option>
+                <option value="business">Business</option>
+                <option value="media">Media</option>
+                <option value="technology">Technology</option>
+                <option value="education">Education</option>
+                <option value="finance">Finance</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="entrepreneurship">Entrepreneurship</option>
+              </select>
+            </label>
+
+            <label class="field filter-field">
+              <span>Focus Area</span>
+              <select id="focus-filter">
+                <option value="all">All focus areas</option>
+                <option value="leadership">Leadership</option>
+                <option value="strategy">Strategy</option>
+                <option value="storytelling">Storytelling</option>
+                <option value="startup">Startup</option>
+                <option value="career-growth">Career Growth</option>
+              </select>
+            </label>
+
+            <label class="field filter-field">
+              <span>Prep Area</span>
+              <select id="prep-filter">
+                <option value="all">All prep areas</option>
+                <option value="internships">Internships</option>
+                <option value="interviews">Interviews</option>
+                <option value="networking">Networking</option>
+                <option value="confidence">Confidence</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="mentor-grid">
+            <article
+              class="mentor-card"
+              data-mentor-id="emma-watson"
+              data-mentor-name="Aaliyah Brooks"
+              data-industry="social-impact"
+              data-focus="leadership"
+              data-prep="confidence"
+              data-title="UN Ambassador"
+            >
+              <div class="mentor-photo gradient-one">
+                <div class="mentor-avatar">AB</div>
+              </div>
+              <span class="mentor-badge">Leadership</span>
+              <h3>Aaliyah Brooks</h3>
+              <p>UN Ambassador</p>
+              <small class="mentor-meta">Social Impact</small>
+              <div class="mentor-stats">
+                <span><strong>4.9</strong> average</span>
+                <span><strong>138</strong> ratings</span>
+                <span><strong>420</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Aaliyah Brooks from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="sridhar-goteti"
+              data-mentor-name="Maya Reynolds"
+              data-industry="business"
+              data-focus="strategy"
+              data-prep="interviews"
+              data-title="SVP of Sales"
+            >
+              <div class="mentor-photo gradient-two">
+                <div class="mentor-avatar">MR</div>
+              </div>
+              <span class="mentor-badge">Strategy</span>
+              <h3>Maya Reynolds</h3>
+              <p>SVP of Sales</p>
+              <small class="mentor-meta">Business</small>
+              <div class="mentor-stats">
+                <span><strong>4.8</strong> average</span>
+                <span><strong>112</strong> ratings</span>
+                <span><strong>365</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Maya Reynolds from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="jane-doe"
+              data-mentor-name="Nia Alvarez"
+              data-industry="media"
+              data-focus="storytelling"
+              data-prep="networking"
+              data-title="Talk Show Host"
+            >
+              <div class="mentor-photo gradient-three">
+                <div class="mentor-avatar">NA</div>
+              </div>
+              <span class="mentor-badge">Storytelling</span>
+              <h3>Nia Alvarez</h3>
+              <p>Talk Show Host</p>
+              <small class="mentor-meta">Media</small>
+              <div class="mentor-stats">
+                <span><strong>4.9</strong> average</span>
+                <span><strong>164</strong> ratings</span>
+                <span><strong>510</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Nia Alvarez from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="jason-citron"
+              data-mentor-name="Zara Bennett"
+              data-industry="entrepreneurship"
+              data-focus="startup"
+              data-prep="internships"
+              data-title="Founder"
+            >
+              <div class="mentor-photo gradient-four">
+                <div class="mentor-avatar">ZB</div>
+              </div>
+              <span class="mentor-badge">Startup</span>
+              <h3>Zara Bennett</h3>
+              <p>Founder</p>
+              <small class="mentor-meta">Entrepreneurship</small>
+              <div class="mentor-stats">
+                <span><strong>4.7</strong> average</span>
+                <span><strong>96</strong> ratings</span>
+                <span><strong>288</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Zara Bennett from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="liam-foster"
+              data-mentor-name="Liam Foster"
+              data-industry="technology"
+              data-focus="startup"
+              data-prep="internships"
+              data-title="Product Director"
+            >
+              <div class="mentor-photo gradient-one">
+                <div class="mentor-avatar">LF</div>
+              </div>
+              <span class="mentor-badge">Startup</span>
+              <h3>Liam Foster</h3>
+              <p>Product Director</p>
+              <small class="mentor-meta">Technology</small>
+              <div class="mentor-stats">
+                <span><strong>4.8</strong> average</span>
+                <span><strong>121</strong> ratings</span>
+                <span><strong>340</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Liam Foster from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="priya-shah"
+              data-mentor-name="Priya Shah"
+              data-industry="finance"
+              data-focus="strategy"
+              data-prep="interviews"
+              data-title="Finance Lead"
+            >
+              <div class="mentor-photo gradient-two">
+                <div class="mentor-avatar">PS</div>
+              </div>
+              <span class="mentor-badge">Strategy</span>
+              <h3>Priya Shah</h3>
+              <p>Finance Lead</p>
+              <small class="mentor-meta">Finance</small>
+              <div class="mentor-stats">
+                <span><strong>4.9</strong> average</span>
+                <span><strong>149</strong> ratings</span>
+                <span><strong>472</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Priya Shah from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="daniel-kim"
+              data-mentor-name="Daniel Kim"
+              data-industry="education"
+              data-focus="leadership"
+              data-prep="confidence"
+              data-title="Program Advisor"
+            >
+              <div class="mentor-photo gradient-three">
+                <div class="mentor-avatar">DK</div>
+              </div>
+              <span class="mentor-badge">Leadership</span>
+              <h3>Daniel Kim</h3>
+              <p>Program Advisor</p>
+              <small class="mentor-meta">Education</small>
+              <div class="mentor-stats">
+                <span><strong>4.8</strong> average</span>
+                <span><strong>88</strong> ratings</span>
+                <span><strong>295</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Daniel Kim from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="sofia-martinez"
+              data-mentor-name="Sofia Martinez"
+              data-industry="media"
+              data-focus="storytelling"
+              data-prep="networking"
+              data-title="Creative Producer"
+            >
+              <div class="mentor-photo gradient-four">
+                <div class="mentor-avatar">SM</div>
+              </div>
+              <span class="mentor-badge">Storytelling</span>
+              <h3>Sofia Martinez</h3>
+              <p>Creative Producer</p>
+              <small class="mentor-meta">Media</small>
+              <div class="mentor-stats">
+                <span><strong>4.7</strong> average</span>
+                <span><strong>104</strong> ratings</span>
+                <span><strong>318</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Sofia Martinez from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="noah-thompson"
+              data-mentor-name="Noah Thompson"
+              data-industry="business"
+              data-focus="career-growth"
+              data-prep="interviews"
+              data-title="Operations Manager"
+            >
+              <div class="mentor-photo gradient-one">
+                <div class="mentor-avatar">NT</div>
+              </div>
+              <span class="mentor-badge">Career Growth</span>
+              <h3>Noah Thompson</h3>
+              <p>Operations Manager</p>
+              <small class="mentor-meta">Business</small>
+              <div class="mentor-stats">
+                <span><strong>4.6</strong> average</span>
+                <span><strong>76</strong> ratings</span>
+                <span><strong>254</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Noah Thompson from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="amara-okafor"
+              data-mentor-name="Amara Okafor"
+              data-industry="social-impact"
+              data-focus="strategy"
+              data-prep="confidence"
+              data-title="Education Advocate"
+            >
+              <div class="mentor-photo gradient-two">
+                <div class="mentor-avatar">AO</div>
+              </div>
+              <span class="mentor-badge">Strategy</span>
+              <h3>Amara Okafor</h3>
+              <p>Education Advocate</p>
+              <small class="mentor-meta">Social Impact</small>
+              <div class="mentor-stats">
+                <span><strong>4.9</strong> average</span>
+                <span><strong>132</strong> ratings</span>
+                <span><strong>401</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Amara Okafor from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="elena-park"
+              data-mentor-name="Elena Park"
+              data-industry="healthcare"
+              data-focus="career-growth"
+              data-prep="interviews"
+              data-title="Clinical Research Lead"
+            >
+              <div class="mentor-photo gradient-three">
+                <div class="mentor-avatar">EP</div>
+              </div>
+              <span class="mentor-badge">Career Growth</span>
+              <h3>Elena Park</h3>
+              <p>Clinical Research Lead</p>
+              <small class="mentor-meta">Healthcare</small>
+              <div class="mentor-stats">
+                <span><strong>4.8</strong> average</span>
+                <span><strong>91</strong> ratings</span>
+                <span><strong>286</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Elena Park from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="omar-hassan"
+              data-mentor-name="Omar Hassan"
+              data-industry="education"
+              data-focus="leadership"
+              data-prep="confidence"
+              data-title="Learning Program Director"
+            >
+              <div class="mentor-photo gradient-four">
+                <div class="mentor-avatar">OH</div>
+              </div>
+              <span class="mentor-badge">Leadership</span>
+              <h3>Omar Hassan</h3>
+              <p>Learning Program Director</p>
+              <small class="mentor-meta">Education</small>
+              <div class="mentor-stats">
+                <span><strong>4.7</strong> average</span>
+                <span><strong>83</strong> ratings</span>
+                <span><strong>270</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Omar Hassan from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="grace-mensah"
+              data-mentor-name="Grace Mensah"
+              data-industry="finance"
+              data-focus="strategy"
+              data-prep="internships"
+              data-title="Investment Analyst"
+            >
+              <div class="mentor-photo gradient-one">
+                <div class="mentor-avatar">GM</div>
+              </div>
+              <span class="mentor-badge">Strategy</span>
+              <h3>Grace Mensah</h3>
+              <p>Investment Analyst</p>
+              <small class="mentor-meta">Finance</small>
+              <div class="mentor-stats">
+                <span><strong>4.8</strong> average</span>
+                <span><strong>95</strong> ratings</span>
+                <span><strong>301</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Grace Mensah from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+
+            <article
+              class="mentor-card"
+              data-mentor-id="rafael-silva"
+              data-mentor-name="Rafael Silva"
+              data-industry="entrepreneurship"
+              data-focus="startup"
+              data-prep="networking"
+              data-title="Startup Advisor"
+            >
+              <div class="mentor-photo gradient-two">
+                <div class="mentor-avatar">RS</div>
+              </div>
+              <span class="mentor-badge">Startup</span>
+              <h3>Rafael Silva</h3>
+              <p>Startup Advisor</p>
+              <small class="mentor-meta">Entrepreneurship</small>
+              <div class="mentor-stats">
+                <span><strong>4.9</strong> average</span>
+                <span><strong>126</strong> ratings</span>
+                <span><strong>388</strong> hrs mentored</span>
+              </div>
+              <div class="mentor-rating" data-rating-group>
+                <span class="mentor-rating-label">Rate mentor</span>
+                <div class="mentor-stars" aria-label="Rate Rafael Silva from 1 to 5 stars">
+                  <button class="mentor-star" type="button" data-rating="1" aria-label="1 star">★</button>
+                  <button class="mentor-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+                  <button class="mentor-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <small class="mentor-rating-text">Not rated yet</small>
+              </div>
+              <button class="secondary-button mentor-button" type="button">Add Mentor</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <h2>My Mentor List</h2>
+          </div>
+          <div class="saved-mentor-list" id="saved-mentor-list">
+            <div class="empty-state">
+              <strong>No mentors added yet.</strong>
+              <p>Your saved mentors will show up here after you add them above.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="explore.html">Explore</a>
+        <a href="resources.html">Resources</a>
+        <a href="create-post.html">Create Post</a>
+        <a href="mentors.html">Mentors</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>

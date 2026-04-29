@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "author": "Maya Patel",
+    "caption": "Just accepted my first product design internship and wanted to thank everyone here for the encouragement.",
+    "category": "Achievement",
+    "imageUrl": "https://picsum.photos/seed/rise-achievement/900/700",
+    "likes": 124,
+    "comments": 18
+  },
+  {
+    "id": 2,
+    "author": "Jordan Lee",
+    "caption": "Sharing a scholarship opportunity for aspiring engineers. Applications open next week.",
+    "category": "Opportunity",
+    "imageUrl": "https://picsum.photos/seed/rise-opportunity/900/700",
+    "likes": 87,
+    "comments": 41
+  },
+  {
+    "id": 3,
+    "author": "Ariana Lewis",
+    "caption": "Built my first nonprofit fundraiser dashboard tonight. I’d love feedback from anyone in product or UX.",
+    "category": "Achievement",
+    "imageUrl": "https://picsum.photos/seed/explore-dashboard/900/700",
+    "likes": 212,
+    "comments": 36
+  }
+]

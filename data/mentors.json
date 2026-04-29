@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Emma Watson",
+    "title": "UN Ambassador",
+    "available": true,
+    "bio": "Supports members who want to grow in advocacy, storytelling, and public leadership."
+  },
+  {
+    "id": 2,
+    "name": "Sridhar Goteti",
+    "title": "SVP of Sales",
+    "available": true,
+    "bio": "Helps with leadership communication, career pivots, and business growth."
+  },
+  {
+    "id": 3,
+    "name": "Jane Doe",
+    "title": "Talk Show Host",
+    "available": true,
+    "bio": "Enjoys guiding members through confidence building, public speaking, and career storytelling."
+  },
+  {
+    "id": 4,
+    "name": "Jason Citron",
+    "title": "Founder",
+    "available": false,
+    "bio": "Offers startup and product advice for members exploring tech careers."
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "jobs": [
+    {
+      "id": 1,
+      "title": "Product Design Intern",
+      "company": "Bright Path Studio",
+      "location": "Remote",
+      "type": "Early career"
+    },
+    {
+      "id": 2,
+      "title": "Community Partnerships Coordinator",
+      "company": "North Star Collective",
+      "location": "Hybrid",
+      "type": "Full time"
+    },
+    {
+      "id": 3,
+      "title": "Junior Software Engineer",
+      "company": "Skyline Labs",
+      "location": "Remote",
+      "type": "Entry level"
+    }
+  ],
+  "stories": [
+    {
+      "id": 1,
+      "category": "Books",
+      "summary": "Leadership memoirs, confidence-building reads, and career advice."
+    },
+    {
+      "id": 2,
+      "category": "Blogs",
+      "summary": "Personal growth reflections, networking guides, and practical tips."
+    },
+    {
+      "id": 3,
+      "category": "News",
+      "summary": "Articles about achievement, innovation, and mentorship success stories."
+    }
+  ]
+}

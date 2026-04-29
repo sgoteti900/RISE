@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RISE | Create Post</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="post">
+    <div class="app-shell">
+      <header class="hero hero-post">
+        <p class="eyebrow">RISE</p>
+        <h1>Share an update.</h1>
+        <p class="hero-copy">Post a win, role, or opportunity.</p>
+      </header>
+
+      <main class="content">
+        <section class="panel">
+          <div class="section-heading">
+            <h2>Create Post</h2>
+            <span class="pill">New</span>
+          </div>
+
+          <form class="post-form">
+            <label class="upload-box" for="photo">
+              <span class="upload-icon">+</span>
+              <span>Add photo</span>
+              <small>Upload or use camera</small>
+            </label>
+            <input id="photo" type="file" accept="image/*" capture="environment" />
+
+            <label class="field">
+              <span>Caption</span>
+              <textarea
+                rows="5"
+                placeholder="Share your update..."
+              ></textarea>
+            </label>
+
+            <div class="form-row">
+              <label class="field">
+                <span>Category</span>
+                <select>
+                  <option>Achievement</option>
+                  <option>Opportunity</option>
+                  <option>Mentorship update</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Visibility</span>
+                <select>
+                  <option>Community</option>
+                  <option>Mentors only</option>
+                  <option>Private draft</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="primary-button" type="button">Post</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <h2>Recent Posts</h2>
+          </div>
+
+          <div class="feed-grid">
+            <article class="post-card">
+              <img
+                class="post-image"
+                src="https://picsum.photos/seed/rise-achievement/900/700"
+                alt="Community post showing a creative workspace"
+              />
+              <div class="post-meta">
+                <div>
+                  <strong>Maya Patel</strong>
+                  <p>
+                    I earned my first product design internship.
+                  </p>
+                </div>
+                <span>124 likes • 18 comments</span>
+              </div>
+            </article>
+
+            <article class="post-card">
+              <img
+                class="post-image"
+                src="https://picsum.photos/seed/rise-opportunity/900/700"
+                alt="Community post showing a laptop and notebook"
+              />
+              <div class="post-meta">
+                <div>
+                  <strong>Jordan Lee</strong>
+                  <p>
+                    Sharing a scholarship for women in engineering.
+                  </p>
+                </div>
+                <span>87 likes • 41 comments</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="explore.html">Explore</a>
+        <a href="resources.html">Resources</a>
+        <a href="create-post.html">Create Post</a>
+        <a href="mentors.html">Mentors</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

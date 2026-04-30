@@ -42,16 +42,16 @@
           <form class="profile-form" id="profile-form">
             <div class="profile-stats">
               <div class="stat-card">
-                <strong>18</strong>
+                <strong id="post-count">0</strong>
                 <span>Posts shared</span>
               </div>
               <div class="stat-card">
-                <strong id="mentor-count">3</strong>
+                <strong id="mentor-count">0</strong>
                 <span>Mentor matches</span>
               </div>
               <div class="stat-card">
-                <strong>89%</strong>
-                <span>Complete</span>
+                <strong id="account-status">Live</strong>
+                <span>Account status</span>
               </div>
             </div>
 
@@ -101,6 +101,15 @@
               <p class="status-text" id="profile-status">Saved on this device.</p>
             </div>
           </form>
+
+          <section class="guest-profile-cta is-hidden" id="guest-profile-cta">
+            <h3>Create an account to personalize your profile.</h3>
+            <p>Sign up to save mentors, post updates, and keep your profile with you.</p>
+            <div class="guest-profile-actions">
+              <a class="primary-button guest-profile-link" href="signup.html">Create Account</a>
+              <a class="secondary-button guest-profile-link" href="signin.html">Sign In</a>
+            </div>
+          </section>
         </section>
       </main>
 

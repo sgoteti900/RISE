@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RISE | Mentor Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="mentor-profile">
+    <div class="app-shell">
+      <header class="hero hero-profile">
+        <p class="eyebrow">Mentor Profile</p>
+        <h1>Meet your mentor.</h1>
+      </header>
+
+      <main class="content">
+        <section class="panel profile-panel">
+          <div class="profile-summary">
+            <div class="mentor-photo mentor-photo-large gradient-one" id="mentor-profile-badge">
+              <div class="mentor-avatar" id="mentor-profile-avatar">AB</div>
+            </div>
+            <div>
+              <p class="eyebrow profile-tag" id="mentor-profile-focus">Leadership</p>
+              <h2 id="mentor-profile-name">Aaliyah Brooks</h2>
+              <p id="mentor-profile-role">UN Ambassador, social impact</p>
+            </div>
+          </div>
+
+          <div class="profile-stats mentor-profile-stats">
+            <div class="stat-card">
+              <strong id="mentor-profile-rating">4.9</strong>
+              <span>Average rating</span>
+            </div>
+            <div class="stat-card">
+              <strong id="mentor-profile-ratings-count">138</strong>
+              <span>Total ratings</span>
+            </div>
+            <div class="stat-card">
+              <strong id="mentor-profile-hours">420</strong>
+              <span>Hours mentored</span>
+            </div>
+          </div>
+
+          <div class="mentor-profile-grid">
+            <label class="field">
+              <span>Occupation</span>
+              <input id="mentor-profile-occupation" type="text" value="UN Ambassador" readonly />
+            </label>
+
+            <label class="field">
+              <span>Company</span>
+              <input id="mentor-profile-company" type="text" value="Global Futures Initiative" readonly />
+            </label>
+
+            <label class="field">
+              <span>Industry</span>
+              <input id="mentor-profile-industry" type="text" value="Social Impact" readonly />
+            </label>
+
+            <label class="field">
+              <span>Prep Area</span>
+              <input id="mentor-profile-prep" type="text" value="Confidence" readonly />
+            </label>
+
+            <label class="field full-width">
+              <span>Bio</span>
+              <textarea id="mentor-profile-bio" rows="6" readonly>I help women build confidence, speak up in high-stakes rooms, and grow into leadership roles with clarity.</textarea>
+            </label>
+          </div>
+
+          <div class="profile-actions">
+            <a class="primary-button mentor-profile-link-button" href="mentors.html">Back to Mentors</a>
+            <p class="status-text" id="mentor-profile-status">Open a mentor request from the mentor directory.</p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="explore.html">Explore</a>
+        <a href="resources.html">Resources</a>
+        <a href="create-post.html">Create Post</a>
+        <a href="mentors.html">Mentors</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -17,6 +17,14 @@ DATA_DIR = ROOT / "data"
 DB_PATH = DATA_DIR / "rise.db"
 SESSION_COOKIE = "rise_session"
 PBKDF2_ROUNDS = 200_000
+POST_SEEDS = [
+    {"id": "explore-ariana", "author": "Ariana Lewis", "caption": "Built my first fundraiser dashboard. Open to feedback."},
+    {"id": "explore-devon", "author": "Devon Tran", "caption": "Hosting a small meetup for creators this weekend."},
+    {"id": "explore-nina", "author": "Nina Shah", "caption": "Finished my certification today. Happy to share my study plan."},
+    {"id": "explore-leila", "author": "Leila Morgan", "caption": "Shared my first startup pitch today and got great feedback."},
+    {"id": "recent-maya", "author": "Maya Patel", "caption": "I earned my first product design internship."},
+    {"id": "recent-jordan", "author": "Jordan Lee", "caption": "Sharing a scholarship for women in engineering."},
+]
 
 
 def utc_now() -> str:
@@ -81,7 +89,40 @@ def init_db() -> None:
                 PRIMARY KEY (user_id, mentor_id),
                 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
             );
+
+            CREATE TABLE IF NOT EXISTS posts (
+                id TEXT PRIMARY KEY,
+                author_name TEXT NOT NULL,
+                caption TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS post_likes (
+                user_id INTEGER NOT NULL,
+                post_id TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                PRIMARY KEY (user_id, post_id),
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+                FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+            );
+
+            CREATE TABLE IF NOT EXISTS post_comments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                post_id TEXT NOT NULL,
+                body TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+                FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+            );
             """
+        )
+        connection.executemany(
+            """
+            INSERT OR IGNORE INTO posts (id, author_name, caption, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            [(post["id"], post["author"], post["caption"], utc_now()) for post in POST_SEEDS],
         )
 
 
@@ -133,6 +174,9 @@ class RiseHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/mentors/state":
             return self.handle_get_mentor_state()
 
+        if parsed.path == "/api/posts/state":
+            return self.handle_get_posts_state()
+
         return super().do_GET()
 
     def do_POST(self) -> None:
@@ -152,6 +196,12 @@ class RiseHandler(SimpleHTTPRequestHandler):
 
         if parsed.path == "/api/mentors/rate":
             return self.handle_rate_mentor()
+
+        if parsed.path == "/api/posts/like":
+            return self.handle_toggle_post_like()
+
+        if parsed.path == "/api/posts/comment":
+            return self.handle_add_post_comment()
 
         self.send_error(404, "Not found")
 
@@ -300,6 +350,51 @@ class RiseHandler(SimpleHTTPRequestHandler):
         ]
         ratings = {row["mentor_id"]: row["rating"] for row in rating_rows}
         return {"savedMentors": saved_mentors, "ratings": ratings}
+
+    def fetch_posts_state(self, user_id: int) -> dict[str, object]:
+        with get_db() as connection:
+            posts = connection.execute(
+                """
+                SELECT posts.id,
+                       COUNT(DISTINCT post_likes.user_id) AS like_count,
+                       COUNT(DISTINCT post_comments.id) AS comment_count
+                FROM posts
+                LEFT JOIN post_likes ON post_likes.post_id = posts.id
+                LEFT JOIN post_comments ON post_comments.post_id = posts.id
+                GROUP BY posts.id
+                """
+            ).fetchall()
+            liked_rows = connection.execute(
+                "SELECT post_id FROM post_likes WHERE user_id = ?",
+                (user_id,),
+            ).fetchall()
+            comment_rows = connection.execute(
+                """
+                SELECT post_comments.post_id, post_comments.body, users.name
+                FROM post_comments
+                JOIN users ON users.id = post_comments.user_id
+                ORDER BY post_comments.id ASC
+                """
+            ).fetchall()
+
+        liked_post_ids = {row["post_id"] for row in liked_rows}
+        comments_by_post: dict[str, list[dict[str, str]]] = {}
+        for row in comment_rows:
+            comments_by_post.setdefault(row["post_id"], []).append(
+                {"author": row["name"], "body": row["body"]}
+            )
+
+        return {
+            "posts": {
+                row["id"]: {
+                    "likes": row["like_count"],
+                    "commentsCount": row["comment_count"],
+                    "likedByUser": row["id"] in liked_post_ids,
+                    "comments": comments_by_post.get(row["id"], []),
+                }
+                for row in posts
+            }
+        }
 
     def handle_get_session(self) -> None:
         user = self.get_current_user()
@@ -507,6 +602,14 @@ class RiseHandler(SimpleHTTPRequestHandler):
         state = self.fetch_mentor_state(int(user["id"]))
         self.send_json(200, state)
 
+    def handle_get_posts_state(self) -> None:
+        user = self.require_user()
+        if not user:
+            return
+
+        state = self.fetch_posts_state(int(user["id"]))
+        self.send_json(200, state)
+
     def handle_toggle_mentor(self) -> None:
         user = self.require_user()
         if not user:
@@ -578,6 +681,61 @@ class RiseHandler(SimpleHTTPRequestHandler):
 
         state = self.fetch_mentor_state(int(user["id"]))
         self.send_json(200, state)
+
+    def handle_toggle_post_like(self) -> None:
+        user = self.require_user()
+        if not user:
+            return
+
+        try:
+            payload = self.parse_json_body()
+        except ValueError as error:
+            return self.send_json(400, {"error": str(error)})
+
+        post_id = str(payload.get("postId", "")).strip()
+        if not post_id:
+            return self.send_json(400, {"error": "Missing post id."})
+
+        with get_db() as connection:
+            existing = connection.execute(
+                "SELECT 1 FROM post_likes WHERE user_id = ? AND post_id = ?",
+                (user["id"], post_id),
+            ).fetchone()
+            if existing:
+                connection.execute(
+                    "DELETE FROM post_likes WHERE user_id = ? AND post_id = ?",
+                    (user["id"], post_id),
+                )
+            else:
+                connection.execute(
+                    "INSERT INTO post_likes (user_id, post_id, created_at) VALUES (?, ?, ?)",
+                    (user["id"], post_id, utc_now()),
+                )
+
+        self.send_json(200, self.fetch_posts_state(int(user["id"])))
+
+    def handle_add_post_comment(self) -> None:
+        user = self.require_user()
+        if not user:
+            return
+
+        try:
+            payload = self.parse_json_body()
+        except ValueError as error:
+            return self.send_json(400, {"error": str(error)})
+
+        post_id = str(payload.get("postId", "")).strip()
+        body = str(payload.get("body", "")).strip()
+        if not post_id or not body:
+            return self.send_json(400, {"error": "Missing comment details."})
+
+        with get_db() as connection:
+            connection.execute(
+                "INSERT INTO post_comments (user_id, post_id, body, created_at) VALUES (?, ?, ?, ?)",
+                (user["id"], post_id, body, utc_now()),
+            )
+
+        self.send_json(200, self.fetch_posts_state(int(user["id"])))
 
 
 def main() -> None:

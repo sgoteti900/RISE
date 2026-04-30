@@ -30,7 +30,12 @@
 
             <label class="field">
               <span>Password</span>
-              <input id="signin-password" type="password" placeholder="Password" required minlength="6" />
+              <div class="password-input-row">
+                <input id="signin-password" type="password" placeholder="Password" required minlength="6" />
+                <button class="password-toggle" id="signin-password-toggle" type="button" aria-label="Show password">
+                  Show
+                </button>
+              </div>
             </label>
 
             <label class="toggle-row">
@@ -44,6 +49,7 @@
 
           <div class="auth-links">
             <a class="text-link" href="signup.html">Create account</a>
+            <button class="text-link guest-link-button" id="guest-signin-button" type="button">Continue as guest</button>
           </div>
         </section>
       </main>

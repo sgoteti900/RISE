@@ -63,12 +63,22 @@
             <div class="form-row">
               <label class="field">
                 <span>Password</span>
-                <input id="signup-password" type="password" placeholder="Create a password" required minlength="6" />
+                <div class="password-input-row">
+                  <input id="signup-password" type="password" placeholder="Create a password" required minlength="6" />
+                  <button class="password-toggle" id="signup-password-toggle" type="button" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
               </label>
 
               <label class="field password-confirm-field">
                 <span>Confirm Password</span>
-                <input id="signup-confirm-password" type="password" placeholder="Confirm password" required minlength="6" />
+                <div class="password-input-row">
+                  <input id="signup-confirm-password" type="password" placeholder="Confirm password" required minlength="6" />
+                  <button class="password-toggle" id="signup-confirm-password-toggle" type="button" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
                 <small class="match-indicator" id="signup-password-match" aria-live="polite"></small>
               </label>
             </div>

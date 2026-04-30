@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RISE | Member Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="member">
+    <div class="app-shell">
+      <header class="hero hero-profile">
+        <p class="eyebrow">Community Profile</p>
+        <h1>Member profile.</h1>
+      </header>
+
+      <main class="content">
+        <section class="panel profile-panel">
+          <div class="profile-summary">
+            <div class="profile-photo-picker profile-photo-static">
+              <img
+                class="profile-photo"
+                id="member-photo-preview"
+                src="https://picsum.photos/seed/member-default/400/400"
+                alt="Member portrait"
+              />
+            </div>
+            <div>
+              <p class="eyebrow profile-tag">RISE Community</p>
+              <h2 id="member-name-heading">Community Member</h2>
+              <p id="member-role-heading">Builder, learner, mentor</p>
+            </div>
+          </div>
+
+          <div class="profile-stats">
+            <div class="stat-card">
+              <strong id="member-likes">124</strong>
+              <span>Community likes</span>
+            </div>
+            <div class="stat-card">
+              <strong id="member-comments">18</strong>
+              <span>Comments</span>
+            </div>
+            <div class="stat-card">
+              <strong id="member-status">Active</strong>
+              <span>Status</span>
+            </div>
+          </div>
+
+          <div class="profile-form member-profile-details">
+            <label class="field">
+              <span>Name</span>
+              <input id="member-name" type="text" value="Community Member" readonly />
+            </label>
+
+            <label class="field">
+              <span>Role</span>
+              <input id="member-title" type="text" value="Community Member" readonly />
+            </label>
+
+            <label class="field">
+              <span>Industry</span>
+              <input id="member-industry" type="text" value="Community" readonly />
+            </label>
+
+            <label class="field">
+              <span>Bio</span>
+              <textarea id="member-bio" rows="5" readonly>Passionate about growth, community, and helping others move forward.</textarea>
+            </label>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="explore.html">Explore</a>
+        <a href="resources.html">Resources</a>
+        <a href="create-post.html">Create Post</a>
+        <a href="mentors.html">Mentors</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

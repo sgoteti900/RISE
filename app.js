@@ -1006,10 +1006,13 @@ function setupResourcesPage() {
     resourceCards.forEach((card) => {
       const matchesIndustry = industryValue === "all" || card.dataset.industry === industryValue;
       card.hidden = !matchesIndustry;
+      card.classList.toggle("is-hidden", !matchesIndustry);
+      card.style.display = matchesIndustry ? "" : "none";
     });
   };
 
   industryFilter.addEventListener("change", applyResourceFilters);
+  industryFilter.addEventListener("input", applyResourceFilters);
   applyResourceFilters();
 }
 
@@ -1212,12 +1215,22 @@ function setupPostInteractions() {
     const summary = card.querySelector(".post-count-summary");
     const likeButton = card.querySelector("[data-like-button]");
     const commentList = card.querySelector("[data-comment-list]");
+    const likeCount = card.querySelector("[data-like-count]");
+    const commentCount = card.querySelector("[data-comment-count]");
 
     const totalLikes = baseLikes + (saved.liked ? 1 : 0);
     const totalComments = baseComments + comments.length;
 
     if (summary) {
       summary.textContent = `${totalLikes} likes • ${totalComments} comments`;
+    }
+
+    if (likeCount) {
+      likeCount.textContent = String(totalLikes);
+    }
+
+    if (commentCount) {
+      commentCount.textContent = String(totalComments);
     }
 
     if (likeButton) {
